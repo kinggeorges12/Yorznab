@@ -29,7 +29,7 @@ Trackers:
 #   seeders_10pct: number of seeders is in the top 10% of seeders for this show/movie
 #   seeders_50pct: number of seeders is in the top 50% of seeders for this show/movie
 #   size_preferred: size is within 10% of the average size for the show/movie
-#   favorite: is marked as a favorite in the config
+#   favorite: the Jackett tag, or qBittorrent Engine, or qBittorrent Engine URL is listed in favorite_sites in the config
 #   quality: is marked as a quality in the config
 
 # Movies/TV options provide information for the optimizer
@@ -49,7 +49,7 @@ Movies:
     quality: 1.17
   unknown_runtime: 100
   quality_search: [YTS, 1080p, 2160p]
-  favorite_sites: ["https://archive.org", "https://www.publicdomaintorrents.info"]
+  favorite_sites: ["torrentcsv", "https://archive.org", "https://www.publicdomaintorrents.info"]
   # For 90 minute movie, 3.33 to 10 mbps ~ 2.25GB to 6.75GB
   best_mbps: {lower: 3.33, upper: 10}
   # For 90 minute movie, 1.33 to 16 mbps ~ 900MB to 10.8GB
@@ -72,6 +72,7 @@ TV:
     - 1080p
     - EZTV
   favorite_sites:
+    - "EZTV"
     - "https://archive.org"
     - "https://www.publicdomaintorrents.info"
   best_mbps:

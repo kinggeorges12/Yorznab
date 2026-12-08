@@ -91,7 +91,7 @@ class FeedGenerator:
             r["seeders_10pct"] = r.get("nbSeeders", 0) >= (0.1 * max_seeders)
             r["seeders_50pct"] = r.get("nbSeeders", 0) >= (0.5 * max_seeders)
             r["quality"] = any(q in file_name for q in APP.quality_search) if APP and APP.quality_search else None
-            r["favorite"] = r.get("siteUrl") in APP.favorite_sites if APP and APP.favorite_sites else None
+            r["favorite"] = (r.get("siteUrl") in APP.favorite_sites) or (engine in APP.favorite_sites) or (r["jackett"] in APP.favorite_sites if r.get("jackett") else None) if APP and APP.favorite_sites else None
             # Size heuristics
             r["size_required"] = (APP.required_mbps.lower or 0) <= r.get("file_mbps", 0) <= (APP.required_mbps.upper or float("inf")) if APP and APP.required_mbps else None
             r["size_preferred"] = (APP.best_mbps.lower or 0) <= r.get("file_mbps", 0) <= (APP.best_mbps.upper or float("inf")) if APP and APP.best_mbps else None
