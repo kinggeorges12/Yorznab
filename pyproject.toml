@@ -9,7 +9,8 @@ description = "... a Torznab indexer that's all YORZ"
 authors = [
     {name = "kinggeorges12", email = "kinggeorges12@github.com"}
 ]
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
