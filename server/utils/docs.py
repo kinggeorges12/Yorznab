@@ -42,7 +42,7 @@ def load_app_info():
                 "url": urls.get("repository", ""),
             } if authors else {},
             "license_info": {
-                "name": project.get("license", {}).get("text", "MIT"),
+                "name": project.get("license", ""),
                 "url": urls.get("license", ""),
             } if project.get("license") else {},
             "terms_of_service": urls.get("support", ""),
